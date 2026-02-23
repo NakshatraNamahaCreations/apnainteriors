@@ -1,0 +1,204 @@
+.section {
+  position: relative;
+  padding: 100px 60px;
+  background: #f6f6f6;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ================= BACKGROUND WORD ================= */
+
+.bgText {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 160px;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.03);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  position: relative;
+  margin-bottom: 100px;
+}
+
+.subtitle {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #6a9b8d;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 48px;
+  margin-top: 15px;
+  color: #3e2f25;
+}
+
+/* ================= GRID ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+}
+
+/* ================= CARD ================= */
+
+.card {
+  position: relative;
+  padding: 20px;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* ================= ICON ================= */
+
+.iconWrap {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ededed;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.icon {
+  font-size: 32px;
+  color: #6a9b8d;
+}
+
+/* ================= NUMBER ================= */
+
+.number {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6a9b8d;
+}
+
+/* ================= TEXT ================= */
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #3e2f25;
+}
+
+.card p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ================= CONNECTOR ================= */
+
+.connector {
+  position: absolute;
+  top: 68px;
+  right: -70px;
+  width: 120px;
+  border-top: 2px dotted #6a9b8d;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+  .section {
+    padding: 80px 40px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 20px;
+  }
+
+  .connector {
+    display: none;
+  }
+
+  .bgText {
+    font-size: 100px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  .section {
+    padding: 60px 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .bgText {
+    font-size: 70px;
+    top: 40px;
+  }
+
+  .header {
+    margin-bottom: 60px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 0;
+  }
+
+  .iconWrap {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 18px;
+  }
+
+  .icon {
+    font-size: 24px;
+  }
+
+  .number {
+    position: static;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+}

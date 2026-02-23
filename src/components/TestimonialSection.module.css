@@ -1,0 +1,289 @@
+.section {
+  margin: 40px 15px;
+  padding: 80px 60px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #6a9b8d, #6a9b8d);
+  color: #fff;
+}
+
+/* ================= GRID ================= */
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  gap: 80px;
+}
+
+/* ================= LEFT ================= */
+
+.left h2 {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.left p {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 50px;
+  max-width: 400px;
+}
+
+.ratingBlock {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ratingBlock h3 {
+  font-size: 72px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ratingStars svg {
+  font-size: 18px;
+}
+
+.ratingBlock span {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* ================= RIGHT ================= */
+
+.right {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.card {
+  background: #f7f7f7;
+  color: #333;
+  padding: 50px 60px;
+  border-radius: 30px;
+  width: 100%;
+  min-height: 260px;
+}
+
+.stars svg {
+  color: #d8cf1b;
+  margin-right: 5px;
+  font-size: 16px;
+}
+
+.text {
+  margin: 25px 0 40px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #555;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #6a9b8d;
+}
+
+.author h4 {
+  font-size: 18px;
+}
+
+.author span {
+  font-size: 14px;
+  color: #888;
+}
+
+/* ================= ARROWS ================= */
+
+.prev,
+.next {
+  position: absolute;
+  background: #fff;
+  border: none;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 22px;
+  color: #6a9b8d;
+}
+
+.prev { left: -30px; }
+.next { right: -30px; }
+
+/* ================= CLIENT LOGOS ================= */
+
+.logoWrapper {
+  margin-top: 90px;
+  overflow: hidden;
+}
+
+.logoTrack {
+  display: flex;
+  gap: 80px;
+  width: max-content;
+  animation: scroll 35s linear infinite;
+}
+
+.logoWrapper:hover .logoTrack {
+  animation-play-state: paused;
+}
+
+.logoItem {
+  position: relative;
+  width: 120px;
+  height: 110px;
+  flex-shrink: 0;
+}
+
+.logoItem img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.whiteLogo {
+  filter: brightness(0) invert(1);
+  opacity: 0.6;
+}
+
+.colorLogo {
+  opacity: 0;
+}
+
+.logoItem:hover .whiteLogo {
+  opacity: 0;
+}
+
+.logoItem:hover .colorLogo {
+  opacity: 1;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+  .section {
+    padding: 60px 40px;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .prev,
+  .next {
+    display: none;
+  }
+
+  .left h2 {
+    font-size: 40px;
+  }
+
+  .ratingBlock h3 {
+    font-size: 52px;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  .section {
+    margin: 20px 10px;
+    padding: 50px 20px;
+    border-radius: 25px;
+  }
+
+  .inner {
+    gap: 40px;
+  }
+
+  .left h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .left p {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .ratingBlock {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ratingBlock h3 {
+    font-size: 36px;
+  }
+
+  .ratingStars svg {
+    font-size: 14px;
+  }
+
+  .ratingBlock span {
+    font-size: 13px;
+  }
+
+  .card {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .text {
+    font-size: 15px;
+    margin: 20px 0 25px;
+  }
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .author h4 {
+    font-size: 15px;
+  }
+
+  .author span {
+    font-size: 12px;
+  }
+
+  .logoWrapper {
+    margin-top: 50px;
+  }
+
+  .logoTrack {
+    gap: 40px;
+  }
+
+  .logoItem {
+    width: 80px;
+    height: 70px;
+  }
+}

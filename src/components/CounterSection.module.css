@@ -1,0 +1,121 @@
+.section {
+  padding: 100px 60px;
+  background: #f6f6f6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px;
+  text-align: center;
+}
+
+/* ================= COUNTER BOX ================= */
+
+.counterBox {
+  padding: 40px 25px;
+  border-radius: 25px;
+  background: white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+  transition: all 0.35s ease;
+}
+
+/* Hover Effect */
+.counterBox:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(106, 155, 141, 0.15);
+}
+
+/* ================= TOP ROW ================= */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.icon {
+  font-size: 22px;
+  color: #6a9b8d;
+}
+
+.label {
+  font-size: 15px;
+  color: #6a9b8d;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ================= NUMBER ================= */
+
+.number {
+  font-size: 64px;
+  font-weight: 700;
+  color: #3e2f25;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease;
+}
+
+.counterBox:hover .number {
+  transform: scale(1.05);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Large Tablet */
+@media (max-width: 1100px) {
+  .section {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    padding: 80px 40px;
+  }
+
+  .number {
+    font-size: 56px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .section {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 60px 25px;
+  }
+
+  .counterBox {
+    padding: 30px 20px;
+  }
+
+  .number {
+    font-size: 46px;
+  }
+
+  .label {
+    font-size: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 50px 20px;
+  }
+
+  .counterBox {
+    padding: 25px 18px;
+  }
+
+  .number {
+    font-size: 40px;
+  }
+
+  .icon {
+    font-size: 18px;
+  }
+
+  .label {
+    font-size: 13px;
+  }
+}

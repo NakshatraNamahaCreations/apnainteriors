@@ -1,0 +1,456 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ================= TOP BAR ================= */
+
+.topBar {
+  background: linear-gradient(90deg, #f8f9f7, #f3f5f2);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 9px 0;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #555;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 18px;
+}
+
+.socialIcons svg {
+  cursor: pointer;
+  font-size: 22px;
+  transition: all 0.35s ease;
+  opacity: 0.7;
+}
+
+.socialIcons svg:hover {
+  color: #6a9b8d;
+  transform: translateY(-3px) scale(1.1);
+  opacity: 1;
+}
+
+.contactInfo {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+
+.infoItem:hover {
+  transform: translateY(-2px);
+}
+
+.infoItem svg {
+  color: #6a9b8d;
+  font-size: 22px;
+}
+
+.infoItem small {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.infoItem p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.divider {
+  width: 1px;
+  height: 25px;
+  background: rgba(0,0,0,0.1);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding: 10px 0;
+  font-family: "Inter", sans-serif;
+  transition: all 0.4s ease;
+}
+
+.logoArea img {
+  width: 85px;
+}
+
+/* ================= MENU ================= */
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+.menu li {
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.menu li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #6a9b8d;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.menu li:hover {
+  color: #6a9b8d;
+}
+
+.menu li:hover::after {
+  width: 100%;
+}
+
+/* ================= BUTTON ================= */
+
+.consultBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px 60px 14px 24px;
+  border-radius: 50px;
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* Sliding fill */
+.consultBtn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0%;
+  height: 100%;
+  background: #6a9b8d;
+  border-radius: 50px;
+  z-index: 0;
+  transition: width 0.4s ease;
+}
+
+.consultBtn:hover::before {
+  width: 100%;
+}
+
+.btnText {
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.arrowCircle {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: #6a9b8d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.consultBtn:hover .btnText {
+  color: white;
+}
+
+.consultBtn:hover .arrowCircle {
+  background: white;
+  color: #6a9b8d;
+  transform: translateY(-50%) rotate(45deg) scale(1.1);
+}
+
+/* ================= RESPONSIVE ================= */
+
+.burger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 1044px) {
+
+  .topBar {
+    display: none;
+  }
+
+  .menu {
+    position: absolute;
+    top: 90px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 260px;
+    padding: 25px;
+    gap: 20px;
+    transform: translateX(100%);
+    transition: 0.4s ease;
+    box-shadow: -5px 10px 25px rgba(0,0,0,0.1);
+  }
+
+  .showMenu {
+    transform: translateX(0%);
+  }
+
+  .burger {
+    display: block;
+  }
+}
+
+/* POPUP OVERLAY */
+.popupOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* POPUP BOX */
+.popup {
+  background: #ffffff;
+  width: 500px;
+  padding: 50px;
+  border-radius: 30px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+/* HEADER */
+.popupHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.popupHeader h2 {
+  font-size: 24px;
+  color: #4f7c70;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* FORM FIELDS */
+.popupForm input,
+.popupForm textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.popupForm input:focus,
+.popupForm textarea:focus {
+  outline: none;
+  border-color: #6a9b8d;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(106, 155, 141, 0.1);
+}
+
+/* SUBMIT BUTTON */
+.submitBtn {
+  width: 100%;
+  background: #6a9b8d;
+  color: #ffffff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submitBtn:hover {
+  background: #4f7c70;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(106, 155, 141, 0.35);
+}
+
+/* CLOSE BUTTON */
+.closeBtn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #f3f3f3;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.closeBtn:hover {
+  background: #6a9b8d;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .popup {
+    width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+  }
+
+  .popupHeader h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 8px 0;
+  }
+
+  .logoArea img {
+    width: 70px;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+}
+
+@media (max-width: 1044px) {
+
+  .menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 75%;
+    max-width: 320px;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    padding: 100px 30px 40px;
+    gap: 25px;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.08);
+    z-index: 1000;
+  }
+
+  .showMenu {
+    transform: translateX(0%);
+  }
+
+  .menu li {
+    font-size: 18px;
+  }
+
+}
+@media (max-width: 768px) {
+
+  .burger {
+    font-size: 24px;
+    padding: 6px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .consultBtn {
+    display: none; /* Hide on mobile for cleaner nav */
+  }
+
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(3px);
+  z-index: 998;
+}
+
+@media (max-width: 480px) {
+
+  .popup {
+    width: 92%;
+    padding: 25px;
+    border-radius: 18px;
+  }
+
+  .popupHeader h2 {
+    font-size: 16px;
+  }
+
+  .popupForm input,
+  .popupForm textarea {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .submitBtn {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+}

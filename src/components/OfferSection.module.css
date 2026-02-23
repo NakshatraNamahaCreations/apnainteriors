@@ -1,0 +1,164 @@
+.section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #eef5f3, #e2eeea);
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.header span {
+  color: #6a9b8d;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  font-size: 48px;
+  margin-top: 15px;
+  color: #2f4f48;
+}
+
+.contentWrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+/* LEFT TABS */
+
+.tabs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tabBtn {
+  background: white;
+  border: 1px solid rgba(106, 155, 141, 0.15);
+  padding: 18px 25px;
+  border-radius: 50px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.35s ease;
+  color: #2f4f48;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+/* .tabBtn:hover {
+  background: rgba(106, 155, 141, 0.08);
+  transform: translateX(5px);
+} */
+
+/* ACTIVE TAB */
+
+.active {
+  background: #6a9b8d;
+  color: white;
+  box-shadow: 0 15px 35px rgba(106, 155, 141, 0.35);
+}
+
+.active .icon {
+  background: white;
+  color: #6a9b8d;
+}
+
+/* ICON */
+
+.icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(106, 155, 141, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
+/* CENTER IMAGE */
+
+.imageBox {
+  flex: 1;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+}
+
+.imageBox img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 30px;
+  transition: 0.5s ease;
+}
+
+.imageBox:hover img {
+  transform: scale(1.05);
+}
+
+/* RIGHT CONTENT */
+
+.textContent {
+  flex: 1;
+}
+
+.textContent h3 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #2f4f48;
+}
+
+.textContent p {
+  margin-bottom: 20px;
+  color: #5a6f69;
+}
+
+.textContent ul {
+  list-style: none;
+  padding: 0;
+}
+
+.textContent li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 28px;
+  color: #2f4f48;
+}
+
+.textContent li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #6a9b8d;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .contentWrapper {
+    flex-direction: column;
+  }
+
+  .imageBox img {
+    height: 350px;
+  }
+
+  .header h2 {
+    font-size: 36px;
+  }
+}

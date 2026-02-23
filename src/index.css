@@ -1,0 +1,198 @@
+/* ===============================
+   GOOGLE FONT IMPORT
+================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* ===============================
+   CSS RESET
+================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f6f6f6;
+  color: #222;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+
+/* ===============================
+   GLOBAL VARIABLES
+================================= */
+:root {
+  --primary-color: #c9a27e;
+  --dark-color: #111111;
+  --text-color: #555;
+  --white: #ffffff;
+  --transition: all 0.3s ease;
+}
+
+
+/* ===============================
+   GLOBAL ELEMENT STYLES
+================================= */
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+/* ===============================
+   CONTAINER
+================================= */
+
+.container {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+}
+
+
+/* ===============================
+   TYPOGRAPHY
+================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--dark-color);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  color: var(--text-color);
+  font-size: 16px;
+}
+
+
+/* ===============================
+   SECTION SPACING
+================================= */
+
+.section {
+  padding: 100px 0;
+}
+
+.section-sm {
+  padding: 60px 0;
+}
+
+
+/* ===============================
+   BUTTON STYLE (GLOBAL)
+================================= */
+
+.primary-btn {
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 14px 30px;
+  letter-spacing: 2px;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.primary-btn:hover {
+  background: #b38c6b;
+}
+
+
+/* ===============================
+   SCROLLBAR (PREMIUM LOOK)
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+}
+
+
+/* ===============================
+   UTILITY CLASSES
+================================= */
+
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+  .section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+  }
+}

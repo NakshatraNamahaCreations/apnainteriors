@@ -1,0 +1,259 @@
+.section {
+  background: #eef4f2;
+  padding: 100px 100px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.card {
+  position: relative;
+  background: #ffffff;
+  padding: 50px 40px;
+  border-radius: 40px;
+  overflow: hidden;
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+/* Soft gradient hover layer */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(106,155,141,0.08),
+    rgba(106,155,141,0.02)
+  );
+  opacity: 0;
+  transition: 0.4s ease;
+  border-radius: 40px;
+}
+
+/* Curved carved shape */
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: -66px;
+  right: -60px;
+  width: 140px;
+  height: 140px;
+  background: #eef4f2;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* HOVER MAIN */
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(106,155,141,0.25);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* ICON BOX */
+.iconBox {
+  width: 70px;
+  height: 70px;
+  background: rgba(106,155,141,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  transition: 0.4s ease;
+  color: #6a9b8d;
+}
+
+.card:hover .iconBox {
+  background: #6a9b8d;
+  color: #ffffff;
+}
+
+.iconBox img {
+  width: 35px;
+  transition: 0.4s ease;
+}
+
+/* ICON HOVER */
+.card:hover .iconBox {
+  background: #6a9b8d;
+}
+
+.card:hover .iconBox img {
+  filter: brightness(0) invert(1);
+  transform: scale(1.1);
+}
+
+/* TITLE */
+.card h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #4f7c70;
+  margin-bottom: 15px;
+  transition: 0.3s ease;
+}
+
+.card:hover h3 {
+  color: #2f5f55;
+}
+
+/* DESCRIPTION */
+.card p {
+  color: #666;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ARROW BUTTON */
+.arrow {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 48px;
+  height: 48px;
+  background: #6a9b8d;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.4s ease;
+  z-index: 2;
+}
+
+.card:hover .arrow {
+  background: #4f7c70;
+  transform: translateY(-6px) rotate(8deg);
+  box-shadow: 0 8px 25px rgba(106,155,141,0.4);
+}
+/* ARROW HOVER */
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   RESPONSIVE OPTIMIZATION
+================================= */
+
+/* Tablet */
+@media (max-width: 1000px) {
+
+  .section {
+    padding: 70px 40px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .card {
+    padding: 40px 30px;
+  }
+
+  .card h3 {
+    font-size: 20px;
+  }
+
+  .card p {
+    font-size: 16px;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .section {
+    padding: 50px 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 30px 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(106,155,141,0.15);
+  }
+
+  /* Disable heavy hover animation for touch */
+  .card:hover {
+    transform: none;
+    box-shadow: 0 15px 35px rgba(106,155,141,0.15);
+  }
+
+  /* Reduce decorative curved shape */
+  .card::after {
+    width: 90px;
+    height: 90px;
+    bottom: -40px;
+    right: -40px;
+  }
+
+  .iconBox {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 18px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+    bottom: 12px;
+    right: 12px;
+  }
+
+}
+
+/* Extra Small */
+@media (max-width: 480px) {
+
+  .section {
+    padding: 40px 15px;
+  }
+
+  .card {
+    padding: 25px 20px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+}

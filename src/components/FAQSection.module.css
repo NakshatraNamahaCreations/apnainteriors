@@ -1,0 +1,145 @@
+/* ===============================
+   SECTION
+================================= */
+
+.section {
+  background: linear-gradient(
+    180deg,
+    #f6f6f6 0%,
+    #f6f6f6 100%
+  );
+  padding: 80px 0;
+}
+
+/* ===============================
+   CONTAINER
+================================= */
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+.subHeading {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #6a9b8d;
+  text-transform: uppercase;
+}
+
+.heading {
+  font-family: "Poppins", sans-serif;
+  font-size: 42px;
+  margin: 10px 0 60px;
+  color: #111;
+}
+
+/* ===============================
+   FAQ WRAPPER
+================================= */
+
+.faqWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===============================
+   FAQ ITEM
+================================= */
+
+.faqItem {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+  text-align: left;
+}
+
+.faqItem:hover {
+  transform: translateY(-3px);
+}
+
+/* ===============================
+   QUESTION
+================================= */
+
+.question {
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.question h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* ICON */
+
+.icon {
+  font-size: 22px;
+  color: #6a9b8d;
+  transition: transform 0.3s ease;
+}
+
+/* ===============================
+   ANSWER
+================================= */
+
+.answer {
+  max-height: 0;
+  overflow: hidden;
+  background: #fafafa;
+  transition: max-height 0.35s ease;
+}
+
+.answer p {
+  padding: 22px 28px;
+  font-size: 15px;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* ACTIVE STATE */
+
+.active .answer {
+  max-height: 300px;
+}
+
+.active .icon {
+  transform: rotate(180deg);
+}
+
+/* active highlight */
+
+.active {
+  border-left: 4px solid #6a9b8d;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  .heading {
+    font-size: 34px;
+  }
+
+  .question h3 {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,214 @@
+.heroSection {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===============================
+   SLIDES
+================================= */
+
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  transform: scale(1);
+}
+
+.active {
+  opacity: 1;
+  animation: cinematicZoom 10s ease forwards;
+}
+
+@keyframes cinematicZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.12) translateX(-20px);
+  }
+}
+
+/* ===============================
+   OVERLAYS
+================================= */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.574),
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.15)
+  );
+}
+
+.tiltOverlay {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.122);
+  transform: skewX(-18deg);
+  backdrop-filter: blur(4px);
+}
+
+/* ===============================
+   CONTENT
+================================= */
+
+.heroContent {
+  position: absolute;
+  top: 52%;
+  left: 16%;
+  transform: translateY(-50%);
+  max-width: 760px;
+  color: white;
+}
+
+/* stagger animation */
+.heroContent > * {
+  opacity: 0;
+  transform: translateY(35px);
+  animation: revealUp 1s ease forwards;
+}
+
+.heroContent > *:nth-child(1) { animation-delay: .2s; }
+.heroContent > *:nth-child(2) { animation-delay: .4s; }
+.heroContent > *:nth-child(3) { animation-delay: .6s; }
+.heroContent > *:nth-child(4) { animation-delay: .8s; }
+.heroContent > *:nth-child(5) { animation-delay: 1s; }
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   TEXT STYLE
+================================= */
+
+.subtitle {
+  font-family: "Poppins";
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: "Poppins";
+  font-size: clamp(30px, 4vw, 80px);
+  font-weight: 800;
+  color: #fff;
+  line-height: .95;
+  margin: 10px 0;
+}
+
+/* OUTLINE TEXT LIKE REFERENCE */
+.outlineTitle {
+  font-family: "Poppins";
+  font-size: clamp(42px, 3vw, 50px);
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.65);
+  margin-top: -5px;
+}
+
+.description {
+  font-family: "Poppins";
+  max-width: 560px;
+  font-size: 16px;
+  color: #fff;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+/* ===============================
+   BUTTON
+================================= */
+
+.heroBtn {
+  margin-top: 30px;
+  padding: 16px 38px;
+  background: #6a9b8d;
+  border: none;
+  color: #fff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.heroBtn:hover {
+  background: #b48a66;
+  transform: translateY(-3px);
+}
+
+/* ===============================
+   ARROWS
+================================= */
+
+.leftArrow,
+.rightArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55px;
+  height: 55px;
+  border: none;
+  background: rgba(0,0,0,.35);
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.leftArrow { left: 20px; }
+.rightArrow { right: 20px; }
+
+.leftArrow:hover,
+.rightArrow:hover {
+  background: #6a9b8d;
+}
+
+/* ===============================
+   DOTS
+================================= */
+
+.dots {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+
+.activeDot {
+  background: white;
+  transform: scale(1.4);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width:768px){
+  .title { font-size: 44px; }
+  .outlineTitle { font-size: 28px; }
+  .heroContent { left: 6%; }
+}

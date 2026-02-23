@@ -1,0 +1,156 @@
+/* ===============================
+   SECTION
+================================= */
+
+.clientsSection {
+  position: relative;
+  padding: 100px 0;
+  background-image: url("/images/bg-marble.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* soft white overlay */
+
+.clientsSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.92);
+}
+
+/* ===============================
+   CONTAINER
+================================= */
+
+.container {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+.sectionHeader h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 40px;
+  margin-bottom: 50px;
+}
+
+/* ===============================
+   GRID
+================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* ===============================
+   CARD
+================================= */
+
+.clientCard {
+  position: relative;
+  background: white;
+  border: 1px solid #eee;
+  height: 140px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.clientCard img {
+  max-width: 70%;
+  opacity: 0.6;
+  transition: 0.4s ease;
+}
+
+/* hover zoom */
+
+.clientCard:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* ===============================
+   HOVER OVERLAY
+================================= */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  transition: 0.35s ease;
+}
+
+.clientCard:hover .overlay {
+  opacity: 1;
+}
+
+.overlay button {
+  background: #c9a27e;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  letter-spacing: 2px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.overlay button:hover {
+  background: #b68a66;
+}
+
+/* ===============================
+   VERTICAL LABEL
+================================= */
+
+.verticalLabel {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size: 90px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.05);
+  letter-spacing: 10px;
+  pointer-events: none;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .verticalLabel {
+    display: none;
+  }
+}

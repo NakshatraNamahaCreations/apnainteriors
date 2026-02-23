@@ -1,0 +1,277 @@
+/* ===============================
+   SECTION (FIXED BACKGROUND)
+================================= */
+
+.section {
+  position: relative;
+  padding: 80px 0;
+
+  background-image: url("/images/interiors5.png");
+  background-size: cover;
+  background-position: center;
+
+  /* ⭐ MAIN MAGIC */
+  background-attachment: fixed;
+
+  overflow: hidden;
+}
+
+/* soft white overlay */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.388);
+}
+
+/* ===============================
+   CONTAINER
+================================= */
+
+.container {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===============================
+   FORM AREA (FLOATING CARD)
+================================= */
+
+.formArea {
+  max-width: 620px;
+  background: #fff;
+
+  padding: 45px;
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.12),
+    0 35px 70px rgba(0,0,0,0.08);
+
+  border-radius: 6px;
+
+  backdrop-filter: blur(4px);
+}
+
+/* TITLE BOX LIKE TEMPLATE */
+
+.titleBox {
+  background: #fff;
+  margin-bottom: 30px;
+}
+
+.heading {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* ===============================
+   FORM
+================================= */
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.formGrid input,
+.formGrid textarea {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  font-size: 15px;
+  background: transparent;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.formGrid input:focus,
+.formGrid textarea:focus {
+  border-color: #6a9b8d;
+}
+
+/* ===============================
+   BUTTON (PREMIUM)
+================================= */
+
+.submitBtn {
+  margin-top: 15px;
+  background: #111;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  letter-spacing: 3px;
+  font-size: 12px;
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  width: fit-content;
+  transition: 0.3s ease;
+}
+
+.submitBtn span {
+  display: flex;
+}
+
+.submitBtn:hover {
+  background: #6a9b8d;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+  .section {
+    background-attachment: scroll;
+  }
+
+  .formArea {
+    padding: 30px;
+  }
+
+  .heading {
+    font-size: 34px;
+  }
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #6a9b8d;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: #666;
+  line-height: 1.7;
+  font-size: 15px;
+  max-width: 520px;
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: #666;
+  line-height: 1.7;
+  font-size: 15px;
+  max-width: 520px;
+}
+.formGrid select {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  font-size: 15px;
+  background: transparent;
+  outline: none;
+  color: #555;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.formGrid select:focus {
+  border-color: #6a9b8d;
+}
+
+
+/* ===============================
+   RESPONSIVE OPTIMIZATION
+================================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .formArea {
+    padding: 40px;
+    max-width: 100%;
+  }
+
+  .heading {
+    font-size: 38px;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .section {
+    padding: 50px 0;
+    background-attachment: scroll; /* prevent parallax issues */
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .formArea {
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .formGrid {
+    gap: 18px;
+  }
+
+  .formGrid input,
+  .formGrid textarea,
+  .formGrid select {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .submitBtn {
+    width: 100%;              /* full-width button on mobile */
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .formArea {
+    padding: 25px 18px;
+  }
+
+  .heading {
+    font-size: 24px;
+  }
+
+  .formGrid {
+    gap: 15px;
+  }
+
+  .submitBtn {
+    font-size: 10px;
+  }
+
+}

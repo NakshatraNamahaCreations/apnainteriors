@@ -1,0 +1,180 @@
+.section {
+  background: linear-gradient(135deg, #5b402b, #3f2c1f);
+  border-radius: 40px;
+  margin: 100px 40px;
+  padding: 120px 0;
+  overflow: hidden;
+  position: relative;
+  color: white;
+}
+
+.wrapper {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  gap: 80px;
+  align-items: center;
+}
+
+/* LEFT */
+
+.left {
+  flex: 1;
+}
+
+.sub {
+  color: #caa25d;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.left h2 {
+  font-size: 52px;
+  line-height: 1.15;
+  margin: 20px 0;
+  font-weight: 700;
+}
+
+.left p {
+  color: rgba(255,255,255,0.7);
+  max-width: 400px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* NAV BUTTONS */
+
+.navigation {
+  display: flex;
+  gap: 20px;
+}
+
+.navBtn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prev {
+  background: white;
+  color: #3f2c1f;
+}
+
+.next {
+  background: #caa25d;
+  color: white;
+}
+
+.navBtn:hover {
+  transform: scale(1.1);
+}
+
+/* RIGHT */
+
+.right {
+  flex: 2;
+  min-height: 520px;   /* prevents blank layout */
+}
+
+/* CARD */
+
+.card {
+  position: relative;
+  border-radius: 40px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+  transition: 0.6s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/* OVERLAY */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+}
+
+/* NUMBER */
+
+.number {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 38px;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+/* BOTTOM CONTENT */
+
+.bottomContent {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bottomContent h3 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ARROW BUTTON */
+
+.arrowBtn {
+  width: 60px;
+  height: 60px;
+  background: white;
+  color: #3f2c1f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.4s ease;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+.card:hover .arrowBtn {
+  transform: rotate(45deg);
+  background: #caa25d;
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .wrapper {
+    flex-direction: column;
+  }
+
+  .left h2 {
+    font-size: 36px;
+  }
+
+  .card img {
+    height: 400px;
+  }
+}

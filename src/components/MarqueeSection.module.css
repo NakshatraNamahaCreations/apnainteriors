@@ -1,0 +1,74 @@
+.section {
+  background: #eef4f2; /* Soft green background */
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+/* MARQUEE WRAPPER */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* MOVING TRACK */
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 25s linear infinite;
+}
+
+/* EACH ITEM */
+.item {
+  display: flex;
+  align-items: center;
+  margin-right: 100px;
+}
+
+/* MODERN OUTLINE TEXT */
+.item h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(42px, 7vw, 110px);
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(106,155,141,0.6);
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.item:hover h2 {
+  color: #6a9b8d;
+  -webkit-text-stroke: 1px #6a9b8d;
+}
+
+/* PLUS SIGN */
+.item span {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(30px, 5vw, 70px);
+  margin-left: 35px;
+  color: #6a9b8d;
+  font-weight: 400;
+  transition: 0.3s ease;
+}
+
+.item:hover span {
+  color: #4f7c70;
+}
+
+/* SCROLL ANIMATION */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .item {
+    margin-right: 60px;
+  }
+}

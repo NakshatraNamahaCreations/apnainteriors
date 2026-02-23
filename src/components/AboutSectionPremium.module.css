@@ -1,0 +1,290 @@
+/* ===============================
+   SECTION
+================================= */
+
+.aboutSection {
+  padding: 120px 0;
+  background: #ffffff;
+}
+
+/* CONTAINER */
+
+.container {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+/* ===============================
+   LEFT IMAGE DESIGN
+================================= */
+
+.imageWrapper {
+  position: relative;
+  height: 600px;
+}
+
+.borderBox {
+  position: absolute;
+  top: 70px;
+  left: 140px;
+  width: 320px;
+  height: 320px;
+  border-radius: 30px;
+  border: 4px solid #55947a;
+  z-index: 1;
+}
+
+.imgOne {
+  position: absolute;
+  width: 370px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 20px;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+}
+
+.imgTwo {
+  position: absolute;
+  width: 420px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 20px;
+  bottom: 0;
+  left: 180px;
+  z-index: 3;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   CONTENT
+================================= */
+
+.content {
+  max-width: 620px;
+}
+
+.subTitle {
+  color: #55947a;
+  font-size: 16px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.content h2 {
+  font-family: "Popins", serif;
+  font-size: 50px;
+  margin: 15px 0 20px;
+  color: #111;
+  line-height: 1.2;
+}
+
+.content p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+/* ===============================
+   EXPERIENCE BOX
+================================= */
+
+.experienceBox {
+  margin-top: 35px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.years {
+  width: 110px;
+  height: 110px;
+  border: 4px solid #55947a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 48px;
+  font-weight: 700;
+  color: #111;
+}
+
+.experienceBox h4 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+/* BUTTON */
+
+.btn {
+  margin-top: 35px;
+  background: #55947a;
+  border: none;
+  padding: 14px 36px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #111;
+  color: white;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+/* ===============================
+   TABLET
+================================= */
+
+@media (max-width: 992px) {
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .imageWrapper {
+    height: auto;
+    position: relative;
+  }
+
+  .imgOne {
+    position: relative;
+    width: 80%;
+    height: auto;
+    left: 0;
+    top: 0;
+  }
+
+  .imgTwo {
+    position: relative;
+    width: 75%;
+    height: auto;
+    left: 20%;
+    margin-top: -80px;
+  }
+
+  .borderBox {
+    display: none; /* hide border on tablet for clean look */
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .content h2 {
+    font-size: 36px;
+  }
+
+}
+
+/* ===============================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  .aboutSection {
+    padding: 80px 0;
+  }
+
+  .container {
+    gap: 50px;
+  }
+
+  .imageWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Remove absolute layout completely */
+  .imgOne,
+  .imgTwo {
+    position: relative;
+    width: 100%;
+    height: auto;
+    left: 0;
+    bottom: 0;
+    margin: 0;
+  }
+
+  .borderBox {
+    display: none;
+  }
+
+  .content h2 {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .content p {
+    font-size: 15px;
+  }
+
+  .subTitle {
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+
+  /* Experience Box */
+  .experienceBox {
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  .years {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+    border-width: 3px;
+  }
+
+  .experienceBox h4 {
+    font-size: 20px;
+  }
+
+}
+
+/* ===============================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+  .aboutSection {
+    padding: 60px 0;
+  }
+
+  .content h2 {
+    font-size: 24px;
+  }
+
+  .content p {
+    font-size: 14px;
+  }
+
+  .years {
+    width: 70px;
+    height: 70px;
+    font-size: 26px;
+  }
+
+  .experienceBox h4 {
+    font-size: 18px;
+  }
+
+}

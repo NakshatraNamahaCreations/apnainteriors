@@ -1,0 +1,273 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap");
+.hero {
+  height: 90vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Layer */
+.bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* PREMIUM GLASS CARD */
+.card {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 660px;
+  padding: 60px;
+  border-radius: 30px;
+
+  background: #6a9b8d;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  z-index: 2;
+  color: white;
+}
+
+.card h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 64px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+.card p {
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 40px;
+}
+.card h1 span {
+  display: block;
+}
+
+
+/* PREMIUM BUTTON */
+
+.button {
+  position: relative;
+  padding: 14px 75px 14px 28px;
+  border-radius: 40px;
+  border: none;
+  font-size: 20px;
+  font-family: "Manrope", sans-serif;
+  background: #ffffff;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+/* Background sliding layer */
+.button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #333;
+  border-radius: 40px;
+  z-index: -1;
+  transition: width 0.4s ease;
+}
+
+.button:hover::before {
+  width: 100%;
+}
+
+.button:hover {
+  color: white;
+}
+
+
+
+.circle {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: #55947d;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.button:hover .circle {
+  right: 0px;
+  transform: translateY(-50%) scale(1.1);
+  background: #fff;
+}
+
+.circle svg {
+  transition: color 0.3s ease;
+}
+
+/* Change icon color when button is hovered */
+.button:hover .circle svg {
+  color: #333;   /* new color */
+}
+
+/* BULLETS */
+.bullets {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 3;
+}
+
+.bullets span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.activeBullet {
+  opacity: 1 !important;
+  transform: scale(1.4);
+}
+
+
+@media (max-width: 768px) {
+
+  .hero {
+    height: auto;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+  }
+
+  .card {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .card h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+  }
+
+  .card p {
+    font-size: 15px;
+    line-height: 24px;
+    margin-bottom: 28px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .button {
+    padding: 12px 55px 12px 20px;
+    font-size: 14px;
+  }
+
+  .circle {
+    width: 36px;
+    height: 36px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .bullets {
+    left: 50%;
+    bottom: 25px;
+    top: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .bullets span {
+    width: 8px;
+    height: 8px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+    height: auto;
+    min-height: 45vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+  }
+
+  .hero {
+    padding: 70px 15px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .card h1 {
+    font-size: 26px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .button {
+    font-size: 13px;
+    padding: 10px 50px 10px 18px;
+  }
+
+}

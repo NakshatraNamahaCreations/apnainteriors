@@ -1,0 +1,190 @@
+/* ===============================
+   HEADER BASE
+================================= */
+
+.header {
+  position: absolute;
+  width: 100%;
+  z-index: 1000;
+  transition: 0.4s ease;
+}
+
+/* ===============================
+   TOP BAR
+================================= */
+
+.topBar {
+  background: #ffffff;
+  color: #666;
+  font-size: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.container {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contactInfo {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  letter-spacing: 1px;
+}
+
+.socialIcons svg {
+  margin-left: 14px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #444;
+  transition: 0.3s;
+}
+
+.socialIcons svg:hover {
+  color: #6a9b8d;
+}
+
+/* ===============================
+   NAVBAR WRAPPER
+================================= */
+
+.navbarWrapper {
+  margin-top: 15px;
+  transition: 0.4s ease;
+}
+
+/* ===============================
+   NAVBAR CARD
+================================= */
+
+.navbar {
+  width: 90%;
+  max-width: 1320px;
+  margin: auto;
+  background: #ffffff;
+  padding: 18px 40px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+}
+
+/* ===============================
+   NAV INNER
+================================= */
+
+.navInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===============================
+   LOGO
+================================= */
+
+.logoArea img {
+  height: 64px;
+}
+
+/* ===============================
+   MENU
+================================= */
+
+.navMenu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  color: #222;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.navMenu li {
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 6px;
+}
+
+/* Premium underline animation */
+.navMenu li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: #6a9b8d;
+  transition: width 0.3s ease;
+}
+
+.navMenu li:hover::after {
+  width: 100%;
+}
+
+.navMenu li:hover {
+  color: #6a9b8d;
+}
+
+/* ===============================
+   RIGHT SIDE
+================================= */
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.searchIcon {
+  font-size: 16px;
+  cursor: pointer;
+  color: #222;
+}
+
+/* Premium CTA Button */
+
+.ctaBtn {
+  padding: 12px 26px;
+  border: 1px solid #ddd;
+  background: transparent;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.ctaBtn:hover {
+  background: #6a9b8d;
+  color: white;
+  border-color: #6a9b8d;
+}
+
+/* ===============================
+   STICKY MODE
+================================= */
+
+.sticky .navbarWrapper {
+  margin-top: 0;
+}
+
+.sticky .navbar {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+  .navMenu {
+    display: none;
+  }
+}

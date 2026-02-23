@@ -1,0 +1,163 @@
+/* ===============================
+   SECTION
+================================= */
+
+.servicesSection {
+  padding: 80px 0;
+   background: #fff;
+  overflow: hidden;
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+.header {
+  text-align: center;
+  max-width: 720px;
+  margin: auto;
+  margin-bottom: 80px;
+}
+
+.subTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #6a9b8d;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.header p {
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ===============================
+   GRID
+================================= */
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ===============================
+   CARD
+================================= */
+
+.serviceCard {
+  position: relative;
+  height: 580px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* DARK OVERLAY */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  transition: 0.4s ease;
+  z-index: 1;
+}
+
+/* BIG NUMBER */
+
+.number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 140px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+/* BOTTOM CONTENT */
+
+.content {
+  position: relative;
+  z-index: 3;
+  color: white;
+  text-align: center;
+  margin-bottom: 40px;
+  transition: 0.4s ease;
+}
+
+.icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.content h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.icon {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: 0.3s ease;
+}
+
+/* ===============================
+   HOVER EFFECT460px
+================================= */
+
+.serviceCard:hover .overlay {
+  background: rgba(0,0,0,0.75);
+}
+
+.serviceCard:hover .number {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceCard {
+    height: 380px;
+  }
+}
